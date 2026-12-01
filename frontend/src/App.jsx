@@ -5,7 +5,7 @@ import SearchPage from './pages/SearchPage.jsx'
 import DetailPage from './pages/DetailPage.jsx'
 import ListingsPage from './pages/ListingsPage.jsx'
 import StaticPage from './pages/StaticPage.jsx'
-import { DARK_BASE } from './site.js'
+import { DARK_BASE } from './utils/site.js'
 
 // The same pages are mounted twice: at the root in the light style, and under
 // /redfin in the dark style. The header switch moves between the two trees.

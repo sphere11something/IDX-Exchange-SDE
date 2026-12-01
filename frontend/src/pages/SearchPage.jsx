@@ -6,7 +6,7 @@ import Pagination from '../components/Pagination.jsx'
 import PropertyCard from '../components/PropertyCard.jsx'
 import MapView from '../components/MapView.jsx'
 import { fetchProperties } from '../api/client.js'
-import { baseOf, styleOf } from '../site.js'
+import { baseOf, styleOf } from '../utils/site.js'
 import { SORT_OPTIONS } from '../utils/sort.js'
 
 const DEFAULT_PLACE = 'Los Angeles'

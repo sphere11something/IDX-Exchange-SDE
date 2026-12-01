@@ -4,7 +4,7 @@ import Shell from '../components/Chrome.jsx'
 import { Loading, Notice } from '../components/bits.jsx'
 import PropertyCard from '../components/PropertyCard.jsx'
 import { fetchProperties } from '../api/client.js'
-import { baseOf, searchPath, styleOf } from '../site.js'
+import { baseOf, searchPath, styleOf } from '../utils/site.js'
 
 export default function HomePage() {
   const { pathname } = useLocation()

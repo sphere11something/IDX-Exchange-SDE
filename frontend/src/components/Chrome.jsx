@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { baseOf, counterpart, searchPath, styleOf } from '../site.js'
+import { baseOf, counterpart, searchPath, styleOf } from '../utils/site.js'
 
 function StyleSwitch({ style }) {
   const { pathname, search } = useLocation()

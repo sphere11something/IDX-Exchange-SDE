@@ -8,7 +8,7 @@ import { fetchPropertyDetail } from '../api/client.js'
 import { parseCoordinates } from '../utils/coordinates.js'
 import { formatDay, formatLocation, formatTimeRange, formatType, usd } from '../utils/format.js'
 import { getOpenHouseRemarks } from '../utils/openHouse.js'
-import { baseOf, searchPath, styleOf } from '../site.js'
+import { baseOf, searchPath, styleOf } from '../utils/site.js'
 
 export default function DetailPage() {
   const { id } = useParams()
