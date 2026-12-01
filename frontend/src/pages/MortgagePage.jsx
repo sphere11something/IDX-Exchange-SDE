@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import Shell from '../ui/Chrome.jsx'
+import Shell from '../components/Chrome.jsx'
 import { usd } from '../utils/format.js'
 
 export default function MortgagePage() {

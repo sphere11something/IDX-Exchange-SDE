@@ -1,5 +1,5 @@
 import { Component } from 'react'
-import { Notice } from '../ui/bits.jsx'
+import { Notice } from './bits.jsx'
 
 /**
  * Catches errors thrown while RENDERING any component below it (and in their lifecycle

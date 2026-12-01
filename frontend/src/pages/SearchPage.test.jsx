@@ -8,7 +8,7 @@ import { fetchProperties } from '../api/client.js'
 // Replace the API with a fake "server" and the Leaflet map with an empty component
 // (Leaflet needs a real browser layout, which jsdom doesn't have).
 vi.mock('../api/client.js', () => ({ fetchProperties: vi.fn() }))
-vi.mock('../MapView.jsx', () => ({ default: () => null }))
+vi.mock('../components/MapView.jsx', () => ({ default: () => null }))
 
 const PER_PAGE = 20
 let totalRows

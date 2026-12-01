@@ -1,5 +1,5 @@
 import { Link, useLocation, useParams } from 'react-router-dom'
-import Shell from '../ui/Chrome.jsx'
+import Shell from '../components/Chrome.jsx'
 import MortgagePage from './MortgagePage.jsx'
 import { baseOf, searchPath, styleOf } from '../site.js'
 
