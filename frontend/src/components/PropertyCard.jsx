@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types'
 import { Link } from 'react-router-dom'
 import PropertyImageCarousel from './PropertyImageCarousel.jsx'
 import {
@@ -43,4 +44,28 @@ export default function PropertyCard({ property, base = '' }) {
       </div>
     </Link>
   )
+}
+
+const numeric = PropTypes.oneOfType([PropTypes.number, PropTypes.string])
+
+PropertyCard.propTypes = {
+  /** One row from /api/properties. Most fields can be null or 0 in the source data. */
+  property: PropTypes.shape({
+    id: numeric.isRequired,
+    price: numeric,
+    beds: numeric,
+    baths: numeric,
+    sqft: numeric,
+    forRent: PropTypes.bool,
+    // A JSON array string or an already-parsed array of image URLs.
+    photos: PropTypes.oneOfType([PropTypes.string, PropTypes.arrayOf(PropTypes.string)]),
+    nextOpen: PropTypes.string,
+    type: PropTypes.string,
+    address: PropTypes.string,
+    city: PropTypes.string,
+    state: PropTypes.string,
+    zip: numeric,
+  }).isRequired,
+  /** URL prefix that keeps links inside the current style tree ('' or '/redfin'). */
+  base: PropTypes.string,
 }
