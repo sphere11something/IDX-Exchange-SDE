@@ -1,12 +1,12 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useLocation, useSearchParams } from 'react-router-dom'
-import Shell from '../ui/Chrome.jsx'
-import { FilterBar, Loading, Notice } from '../ui/bits.jsx'
+import Shell from '../components/Chrome.jsx'
+import { FilterBar, Loading, Notice } from '../components/bits.jsx'
 import Pagination from '../components/Pagination.jsx'
 import PropertyCard from '../components/PropertyCard.jsx'
-import MapView from '../MapView.jsx'
-import { fetchProperties } from '../api/client.js'
-import { baseOf, styleOf } from '../site.js'
+import MapView from '../components/MapView.jsx'
+import useSearchResults from '../hooks/useSearchResults.js'
+import { baseOf, styleOf } from '../utils/site.js'
 import { SORT_OPTIONS } from '../utils/sort.js'
 
 const DEFAULT_PLACE = 'Los Angeles'
@@ -19,8 +19,6 @@ export default function SearchPage({ category = 'sale' }) {
   const base = baseOf(styleOf(pathname))
   const rent = category === 'rent'
 
-  const [data, setData] = useState(null)
-  const [error, setError] = useState(null)
   const [filters, setFilters] = useState(() =>
     Object.fromEntries(FILTER_KEYS.map((k) => [k, sp.get(k) || (k === 'q' ? DEFAULT_PLACE : '')])),
   )
@@ -36,17 +34,7 @@ export default function SearchPage({ category = 'sale' }) {
     return next
   }, [sp, rent])
 
-  useEffect(() => {
-    let cancelled = false
-    setData(null)
-    setError(null)
-    fetchProperties(Object.fromEntries(query))
-      .then((d) => !cancelled && setData(d))
-      .catch((e) => !cancelled && setError(e.message))
-    return () => {
-      cancelled = true
-    }
-  }, [query])
+  const { data, error } = useSearchResults(query)
 
   // The sort is kept in the URL as sortBy/sortOrder, so it is shared with the list AND survives a new search.
   const sortBySp = sp.get('sortBy')

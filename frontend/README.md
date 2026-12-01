@@ -14,3 +14,21 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the Oxlint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+
+## Project structure
+
+```
+frontend/src/
+  api/         client.js: fetch wrappers for the backend (fetchProperties, ...)
+  components/  Reusable UI: PropertyCard, Pagination, PropertyFilters, SortControls,
+               image carousel/gallery, maps, ErrorBoundary, Chrome (page shell), bits (Loading, Notice)
+  pages/       One file per route: Home, Search, Listings, Detail, Mortgage, Static
+  hooks/       Stateful logic shared by pages: useListings, useSearchResults
+  utils/       Pure helpers: format, filters, sort, pagination, photos, openHouse, site (URL trees)
+  styles/      Global CSS
+  test/        Vitest setup
+```
+
+Branching: feature branches are cut from `develop` and merged back into it; `main` only
+receives merges from `develop`. Commits use `type(scope): description` with the types
+feat, fix, refactor, test, docs and chore.
