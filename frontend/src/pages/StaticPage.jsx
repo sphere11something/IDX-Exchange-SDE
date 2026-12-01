@@ -1,7 +1,7 @@
 import { Link, useLocation, useParams } from 'react-router-dom'
-import Shell from '../ui/Chrome.jsx'
+import Shell from '../components/Chrome.jsx'
 import MortgagePage from './MortgagePage.jsx'
-import { baseOf, searchPath, styleOf } from '../site.js'
+import { baseOf, searchPath, styleOf } from '../utils/site.js'
 
 const PAGES = {
   sell: ['Sell your home', 'Listing tools for sellers are not part of this build yet.'],

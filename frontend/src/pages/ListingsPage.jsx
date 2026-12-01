@@ -5,8 +5,8 @@ import PropertyCard from '../components/PropertyCard.jsx'
 import PropertyFilters from '../components/PropertyFilters.jsx'
 import SortControls from '../components/SortControls.jsx'
 import { DEFAULT_SORT, sortParams } from '../utils/sort.js'
-import Shell from '../ui/Chrome.jsx'
-import { Loading, Notice } from '../ui/bits.jsx'
+import Shell from '../components/Chrome.jsx'
+import { Loading, Notice } from '../components/bits.jsx'
 
 const DEFAULT_ITEMS_PER_PAGE = 20
 
